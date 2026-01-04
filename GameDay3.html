@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background: linear-gradient(120deg, #1e3c72, #2a5298);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+        .container {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #1e3c72;
+        }
+
+        .controls {
+            display: flex;
+            margin-bottom: 15px;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #1e3c72;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #2a5298;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #f1f4f9;
+            color: #1e3c72;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        tr:hover {
+            background: #eef3ff;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 15px;
+            color: #888;
+        }
+        </style>
+</head>
+<body>
+    <div class="container">
+    <h1>Student Ranking Dashboard</h1>
+
+    <div class="controls">
+        <input type="text" id="search" placeholder="Search student by name...">
+        <button onclick="sortByScore()">Sort by Score</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Score</th>
+            </tr>
+        </thead>
+        <tbody id="studentTable"></tbody>
+    </table>
+</div>
+
+<script>
+    let students = [
+        { name: "Alice", score: 85 },
+        { name: "Bob", score: 92 },
+        { name: "Charlie", score: 78 },
+        { name: "David", score: 88 },
+        { name: "Eva", score: 95 }
+    ];
+
+    const tableBody = document.getElementById("studentTable");
+    const searchInput = document.getElementById("search");
+
+    function displayStudents(list) {
+        tableBody.innerHTML = "";
+
+        if (list.length === 0) {
+            tableBody.innerHTML = `<tr><td colspan="2" class="no-data">No students found</td></tr>`;
+            return;
+        }
+
+        list.forEach(student => {
+            const row = `<tr>
+                            <td>${student.name}</td>
+                            <td>${student.score}</td>
+                         </tr>`;
+            tableBody.innerHTML += row;
+        });
+    }
+
+    function sortByScore() {
+        students.sort((a, b) => b.score - a.score);
+        displayStudents(students);
+    }
+
+    searchInput.addEventListener("input", () => {
+        const value = searchInput.value.toLowerCase();
+        const filtered = students.filter(student =>
+            student.name.toLowerCase().includes(value)
+        );
+        displayStudents(filtered);
+    });
+
+    displayStudents(students);
+</script>
+</body>
+</html>
